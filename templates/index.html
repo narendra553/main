@@ -1,0 +1,289 @@
+{% extends "base.html" %}
+{% block title %}Home | NutriPortal — Balanced Diet &amp; AI Cooking Studio{% endblock %}
+
+{% block content %}
+<!-- Hero Section with Editorial Studio Collage -->
+<section class="hero-mesh hero-elevated py-5 position-relative overflow-hidden">
+    <div class="hero-orb hero-orb-1"></div>
+    <div class="hero-orb hero-orb-2"></div>
+    <div class="container py-lg-3 position-relative" style="z-index: 2;">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6">
+                <span class="badge rounded-pill bg-brand-soft text-brand border border-success-subtle px-3 py-2 mb-3">
+                    <i class="bi bi-stars me-1"></i>Smart Nutrition &amp; AI Cooking Kitchen
+                </span>
+                <h1 class="display-5 fw-bold lh-sm mb-3">
+                    Eat Balanced. Cook Smarter. Build a <span class="text-brand">Healthier You</span>.
+                </h1>
+                <p class="lead text-muted mb-4">
+                    Explore {{ total_recipes }} wholesome dishes with step-by-step AI cooking videos,
+                    balanced meal plans for every time of day, and practical everyday nutrition science.
+                </p>
+
+                <div class="d-flex flex-wrap gap-2 mb-4">
+                    <a href="{{ url_for('recipes') }}" class="btn btn-brand btn-lg px-4 rounded-pill shadow-sm">
+                        <i class="bi bi-play-circle-fill me-2"></i>Explore {{ total_recipes }} Dishes
+                    </a>
+                    <button type="button" id="homeSurpriseBtn" class="btn btn-warning text-dark fw-semibold btn-lg px-4 rounded-pill shadow-sm">
+                        <i class="bi bi-shuffle me-2"></i>Surprise Dish
+                    </button>
+                    <a href="{{ url_for('nutrition') }}" class="btn btn-outline-brand btn-lg px-4 rounded-pill">
+                        <i class="bi bi-flower1 me-1"></i>Nutrition Guide
+                    </a>
+                </div>
+
+                <!-- Live Stats Ribbon -->
+                <div class="row g-2 mb-4">
+                    <div class="col-4">
+                        <div class="home-stat-pill">
+                            <div class="fs-4 fw-bold text-brand">{{ total_recipes }}</div>
+                            <div class="text-muted" style="font-size: 0.76rem;">Healthy Dishes</div>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="home-stat-pill">
+                            <div class="fs-4 fw-bold text-brand">1:04</div>
+                            <div class="text-muted" style="font-size: 0.76rem;">AI Video Guides</div>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="home-stat-pill">
+                            <div class="fs-4 fw-bold text-brand">{{ total_nutrition }}</div>
+                            <div class="text-muted" style="font-size: 0.76rem;">Nutrient Guides</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Balanced Plate Proportions Strip -->
+                <div class="bg-white p-3 rounded-4 shadow-sm border">
+                    <div class="d-flex justify-content-between small fw-semibold mb-2">
+                        <span><i class="bi bi-pie-chart-fill text-brand me-1"></i>The Balanced Plate Formula</span>
+                        <span class="text-brand">50 / 25 / 25 Rule</span>
+                    </div>
+                    <div class="plate-ratio-bar mb-2">
+                        <div style="width: 50%; background: #10b981;" title="50% Vegetables & Fruits"></div>
+                        <div style="width: 25%; background: #f59e0b;" title="25% Whole Grains"></div>
+                        <div style="width: 25%; background: #0f766e;" title="25% Lean & Plant Proteins"></div>
+                    </div>
+                    <div class="d-flex flex-wrap gap-3 small text-muted">
+                        <span><span class="badge rounded-pill" style="background:#10b981;">50%</span> Produce</span>
+                        <span><span class="badge rounded-pill" style="background:#f59e0b;">25%</span> Whole Grains</span>
+                        <span><span class="badge rounded-pill" style="background:#0f766e;">25%</span> Proteins</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Editorial Food Showcase Collage -->
+            <div class="col-lg-6">
+                <div class="hero-collage-wrap">
+                    <div class="hero-main-photo">
+                        <img src="{{ url_for('static', filename='images/recipe-avocado-toast.png') }}"
+                             alt="Avocado and Spinach Whole-Grain Toast">
+                        {% if hero_recipe %}
+                        <button type="button"
+                                class="hero-play-overlay"
+                                data-recipe-trigger
+                                data-autoplay-video="true"
+                                data-recipe-name="{{ hero_recipe.recipe_name }}"
+                                data-recipe-category="{{ hero_recipe.category }}"
+                                data-recipe-image="{{ url_for('static', filename=hero_recipe.image) }}"
+                                data-recipe-video="{{ url_for('static', filename=hero_recipe.video) if hero_recipe.video else '' }}"
+                                data-recipe-ingredients="{{ hero_recipe.ingredients }}"
+                                data-recipe-steps="{{ hero_recipe.preparation_steps }}">
+                            <span class="hero-play-circle"><i class="bi bi-play-fill"></i></span>
+                            <span class="text-start">
+                                <span class="d-block fw-bold small text-white">Watch Featured AI Recipe</span>
+                                <span class="d-block text-white-50" style="font-size: 0.72rem;">{{ hero_recipe.recipe_name }} • 1:04</span>
+                            </span>
+                        </button>
+                        {% endif %}
+                    </div>
+
+                    <div class="hero-mini-card hero-mini-top d-none d-sm-flex align-items-center gap-2">
+                        <img src="{{ url_for('static', filename='images/recipe-falafel-bowl.png') }}" alt="Mediterranean Falafel Bowl">
+                        <div>
+                            <div class="fw-bold text-dark" style="font-size: 0.78rem;">Falafel Grain Bowl</div>
+                            <div class="text-brand fw-semibold" style="font-size: 0.7rem;">Lunch • 445 kcal</div>
+                        </div>
+                    </div>
+
+                    <div class="hero-mini-card hero-mini-bottom d-none d-sm-flex align-items-center gap-2">
+                        <img src="{{ url_for('static', filename='images/recipe-paneer-tikka.png') }}" alt="Baked Paneer Tikka">
+                        <div>
+                            <div class="fw-bold text-dark" style="font-size: 0.78rem;">Baked Paneer Tikka</div>
+                            <div class="text-warning fw-semibold" style="font-size: 0.7rem;">High Protein • 295 kcal</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Interactive "What Should I Eat Now?" Smart Meal Picker -->
+<section class="py-5 bg-white border-bottom">
+    <div class="container">
+        <div class="d-flex flex-wrap justify-content-between align-items-end mb-4 gap-3">
+            <div>
+                <span class="text-brand fw-bold small text-uppercase"><i class="bi bi-clock-history me-1"></i>Smart Meal Picker</span>
+                <h2 class="fw-bold mb-1">What Should I Eat Right Now?</h2>
+                <p class="text-muted small mb-0" id="smartMealSubtitle">Switch meal slots to preview balanced dishes with 1-minute AI cooking tutorials.</p>
+            </div>
+            <div class="nav nav-pills home-meal-pills p-1 rounded-pill bg-light border" id="homeMealTabs" role="tablist">
+                <button class="nav-link active rounded-pill" data-meal-tab="Breakfast" type="button">
+                    <i class="bi bi-sunrise me-1"></i>Breakfast
+                </button>
+                <button class="nav-link rounded-pill" data-meal-tab="Lunch" type="button">
+                    <i class="bi bi-sun me-1"></i>Lunch
+                </button>
+                <button class="nav-link rounded-pill" data-meal-tab="Evening Snacks" type="button">
+                    <i class="bi bi-cup-hot me-1"></i>Snacks
+                </button>
+                <button class="nav-link rounded-pill" data-meal-tab="Dinner" type="button">
+                    <i class="bi bi-moon-stars me-1"></i>Dinner
+                </button>
+            </div>
+        </div>
+
+        {% for cat, cat_list in recipes_by_category.items() %}
+        <div class="row g-4 home-meal-panel {% if not loop.first %}d-none{% endif %}" data-meal-panel="{{ cat }}">
+            {% for recipe in cat_list %}
+            <div class="col-md-6 col-lg-3">
+                <div class="card h-100 portal-card">
+                    <div class="food-img-wrap" style="height: 175px;">
+                        <img src="{{ url_for('static', filename=recipe.image) }}" alt="{{ recipe.recipe_name }}">
+                        <span class="food-category-badge">{{ recipe.category }}</span>
+                        {% if recipe.video %}
+                        <span class="video-duration-badge"><i class="bi bi-play-circle-fill me-1"></i>1:04</span>
+                        {% endif %}
+                    </div>
+                    <div class="card-body d-flex flex-column">
+                        <h6 class="fw-bold mb-2">{{ recipe.recipe_name }}</h6>
+                        <p class="small text-muted flex-grow-1 mb-3">{{ recipe.ingredients }}</p>
+                        <button type="button"
+                                class="btn btn-sm btn-brand w-100 rounded-pill"
+                                data-recipe-trigger
+                                data-autoplay-video="true"
+                                data-recipe-name="{{ recipe.recipe_name }}"
+                                data-recipe-category="{{ recipe.category }}"
+                                data-recipe-image="{{ url_for('static', filename=recipe.image) }}"
+                                data-recipe-video="{{ url_for('static', filename=recipe.video) if recipe.video else '' }}"
+                                data-recipe-ingredients="{{ recipe.ingredients }}"
+                                data-recipe-steps="{{ recipe.preparation_steps }}">
+                            <i class="bi bi-play-circle me-1"></i>Watch AI Video &amp; Recipe
+                        </button>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% endfor %}
+
+        <div class="text-center mt-4">
+            <a href="{{ url_for('recipes') }}" class="btn btn-outline-brand rounded-pill px-4">
+                Browse All {{ total_recipes }} Healthy Recipes <i class="bi bi-arrow-right ms-1"></i>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Interactive Daily Hydration Tracker + Everyday Wellness Tips -->
+<section class="py-5">
+    <div class="container">
+        <div class="row g-4 align-items-stretch">
+            <div class="col-lg-5">
+                <div class="card portal-card p-4 h-100 hydration-card">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <div>
+                            <span class="badge bg-info-subtle text-info rounded-pill mb-2 px-3 py-1">Interactive Daily Tool</span>
+                            <h4 class="fw-bold mb-1">8-Glass Hydration Tracker</h4>
+                            <p class="small text-muted mb-0">Tap each glass as you drink water today (2.0L daily goal).</p>
+                        </div>
+                        <button type="button" id="hydrationResetBtn" class="btn btn-sm btn-light border rounded-pill" title="Reset today's glasses">
+                            <i class="bi bi-arrow-counterclockwise"></i>
+                        </button>
+                    </div>
+
+                    <div class="hydration-grid my-3" id="hydrationGlasses" role="group" aria-label="Daily water glasses">
+                        {% for n in range(1, 9) %}
+                        <button type="button" class="water-glass-btn" data-glass-index="{{ n }}" aria-label="Glass {{ n }}">
+                            <i class="bi bi-cup-straw"></i>
+                            <span>{{ n }}</span>
+                        </button>
+                        {% endfor %}
+                    </div>
+
+                    <div class="mt-auto pt-2">
+                        <div class="d-flex justify-content-between small fw-semibold mb-1">
+                            <span id="hydrationStatusText">0 / 8 Glasses (0.0L)</span>
+                            <span id="hydrationPct" class="text-brand">0%</span>
+                        </div>
+                        <div class="progress rounded-pill" style="height: 10px;">
+                            <div id="hydrationBar" class="progress-bar bg-info" role="progressbar" style="width: 0%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-7">
+                <div class="card portal-card p-4 h-100">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <div>
+                            <span class="text-brand fw-bold small text-uppercase">Everyday Habits</span>
+                            <h4 class="fw-bold mb-0">Daily Wellness Tips</h4>
+                        </div>
+                        <a href="{{ url_for('meals') }}" class="btn btn-sm btn-outline-brand rounded-pill px-3">Meal Planner</a>
+                    </div>
+                    <div class="row g-3">
+                        {% for tip in health_tips %}
+                        <div class="col-sm-6">
+                            <div class="p-3 bg-light rounded-4 border d-flex align-items-start gap-2 h-100">
+                                <span class="kpi-icon bg-brand-soft text-brand flex-shrink-0" style="width:36px;height:36px;font-size:1rem;"><i class="bi bi-check2-circle"></i></span>
+                                <p class="mb-0 text-dark small" style="line-height:1.55;">{{ tip }}</p>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Essential Nutrition Guides -->
+<section class="py-5 bg-white border-top">
+    <div class="container">
+        <div class="d-flex flex-wrap justify-content-between align-items-end mb-4 gap-2">
+            <div>
+                <span class="text-brand fw-bold small text-uppercase">Food &amp; Nutrient Encyclopedia</span>
+                <h2 class="fw-bold mb-0">Essential Nutrition Guides</h2>
+            </div>
+            <a href="{{ url_for('nutrition') }}" class="btn btn-outline-brand btn-sm rounded-pill px-3">View All {{ total_nutrition }} Guides <i class="bi bi-arrow-right ms-1"></i></a>
+        </div>
+        <div class="row g-4">
+            {% for item in nutrition_items %}
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 portal-card">
+                    <div class="food-img-wrap">
+                        <img src="{{ url_for('static', filename=item.image) }}" alt="{{ item.title }}">
+                        <span class="food-category-badge">{{ item.category }}</span>
+                    </div>
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title fw-bold">{{ item.title }}</h5>
+                        <p class="card-text text-muted small flex-grow-1">{{ item.description }}</p>
+                        <div class="pt-2 border-top">
+                            <div class="small fw-semibold text-brand mb-1">Key Food Sources</div>
+                            <div>
+                                {% for src in item.food_sources.split(',')[:4] %}
+                                <span class="source-chip">{{ src.strip().rstrip('.') }}</span>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PropertyWise — Smart Property Tax Awareness &amp; Citizen Assistance Platform</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Skip link for keyboard accessibility -->
+  <a href="#main-content" class="skip-link" data-i18n="skipToContent">Skip to main content</a>
+
+  <!-- Top Navigation & Multilingual Switcher -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="PropertyWise Home">
+        <span class="brand-mark" aria-hidden="true">PW</span>
+        <span class="brand-text">
+          <strong data-i18n="brandName">PropertyWise</strong>
+          <small data-i18n="brandTagline">Citizen Property Tax Assistance</small>
+        </span>
+      </a>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        id="navToggle"
+        aria-expanded="false"
+        aria-controls="primaryNav"
+        data-i18n-aria="menuToggleLabel"
+      >
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="sr-only" data-i18n="menuButton">Menu</span>
+      </button>
+
+      <nav class="primary-nav" id="primaryNav" aria-label="Primary Navigation">
+        <ul class="nav-list">
+          <li><a href="#awareness" class="nav-link" data-i18n="navAwareness">Awareness</a></li>
+          <li><a href="#guidance" class="nav-link" data-i18n="navGuidance">Step-by-Step Guide</a></li>
+          <li><a href="#district-authority" class="nav-link" data-i18n="navDistrict">District &amp; Authority</a></li>
+          <li><a href="#checklist" class="nav-link" data-i18n="navChecklist">Documents</a></li>
+          <li><a href="#faqs" class="nav-link" data-i18n="navFaqs">FAQs</a></li>
+          <li><a href="#assistance" class="nav-link" data-i18n="navAssistance">Citizen Help</a></li>
+        </ul>
+
+        <!-- Multilingual Module -->
+        <div class="lang-switcher" role="group" aria-label="Language Selector">
+          <span class="lang-label" data-i18n="langLabel">Language:</span>
+          <div class="lang-buttons">
+            <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true">English</button>
+            <button type="button" class="lang-btn" data-lang="kn" aria-pressed="false">ಕನ್ನಡ</button>
+            <button type="button" class="lang-btn" data-lang="hi" aria-pressed="false">हिन्दी</button>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero / Home Section -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow-badge" data-i18n="heroBadge">Karnataka Civic Awareness Initiative • Bengaluru</span>
+          <h1 data-i18n="heroTitle">Smart Property Tax Awareness &amp; Citizen Assistance Platform</h1>
+          <p class="hero-subtitle" data-i18n="heroSubtitle">
+            Clear, plain-language guidance to help residents of New Horizon College Road, Kadubeesanahalli, and across Karnataka understand property tax basics, step-by-step procedures, required documents, and local municipal authorities.
+          </p>
+          <div class="hero-actions">
+            <a href="#district-authority" class="btn btn-primary" data-i18n="heroPrimaryCta">Find Your Local Authority</a>
+            <a href="#guidance" class="btn btn-secondary" data-i18n="heroSecondaryCta">View Step-by-Step Guide</a>
+          </div>
+          <p class="privacy-note" data-i18n="heroPrivacyNote">
+            Informational civic guide • No login required • Collects zero personal or financial data.
+          </p>
+        </div>
+
+        <aside class="hero-summary-card" aria-labelledby="quickStartHeading">
+          <h2 id="quickStartHeading" data-i18n="quickStartTitle">How PropertyWise Helps You</h2>
+          <ul class="quick-start-list">
+            <li>
+              <span class="qs-num">01</span>
+              <div>
+                <strong data-i18n="qs1Title">Choose Your Language</strong>
+                <p data-i18n="qs1Desc">Switch instantly between English, Kannada, and Hindi.</p>
+              </div>
+            </li>
+            <li>
+              <span class="qs-num">02</span>
+              <div>
+                <strong data-i18n="qs2Title">Learn Basics &amp; Steps</strong>
+                <p data-i18n="qs2Desc">Understand what property tax covers and how assessment works.</p>
+              </div>
+            </li>
+            <li>
+              <span class="qs-num">03</span>
+              <div>
+                <strong data-i18n="qs3Title">Identify Your Authority</strong>
+                <p data-i18n="qs3Desc">Select any Karnataka district to locate the right local body.</p>
+              </div>
+            </li>
+            <li>
+              <span class="qs-num">04</span>
+              <div>
+                <strong data-i18n="qs4Title">Prepare &amp; Get Help</strong>
+                <p data-i18n="qs4Desc">Use the document checklist, FAQs, and official help channels.</p>
+              </div>
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Module 2: Property Tax Awareness -->
+    <section class="section" id="awareness">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag" data-i18n="awarenessTag">Module 1 • Foundational Knowledge</span>
+          <h2 data-i18n="awarenessTitle">Property Tax Awareness</h2>
+          <p class="section-lead" data-i18n="awarenessLead">
+            Property tax is an annual municipal levy paid by property owners to fund essential local civic services and urban infrastructure in your neighbourhood.
+          </p>
+        </div>
+
+        <div class="cards-grid cards-3">
+          <article class="info-card">
+            <div class="card-icon" aria-hidden="true">🏛️</div>
+            <h3 data-i18n="awareCard1Title">What Is Property Tax?</h3>
+            <p data-i18n="awareCard1Desc">
+              It is a mandatory annual contribution collected by your local municipal body (such as a Municipal Corporation, City Municipal Council, or Town Panchayat) on residential homes, apartments, commercial buildings, and vacant sites.
+            </p>
+          </article>
+
+          <article class="info-card">
+            <div class="card-icon" aria-hidden="true">🛣️</div>
+            <h3 data-i18n="awareCard2Title">Where Your Tax Goes</h3>
+            <p data-i18n="awareCard2Desc">
+              Municipal revenue directly supports everyday civic infrastructure—paved roads, street lighting, underground drainage, solid waste collection, water supply upkeep, and public parks.
+            </p>
+          </article>
+
+          <article class="info-card">
+            <div class="card-icon" aria-hidden="true">📐</div>
+            <h3 data-i18n="awareCard3Title">How It Is Assessed</h3>
+            <p data-i18n="awareCard3Desc">
+              Under Karnataka’s Self-Assessment Scheme (SAS), tax depends on your property’s zone/locality classification, built-up area, usage type (residential or commercial), occupancy (self-occupied or rented), and building age.
+            </p>
+          </article>
+        </div>
+
+        <div class="callout-banner">
+          <div>
+            <h3 data-i18n="awarenessBannerTitle">Key Terms Made Simple</h3>
+            <p data-i18n="awarenessBannerDesc">
+              <strong>Khata / e-Khata:</strong> Municipal property assessment account record used for tax and civic services. &nbsp;|&nbsp;
+              <strong>PID / SAS Number:</strong> Unique Property Identification or Self-Assessment application number printed on past receipts. &nbsp;|&nbsp;
+              <strong>Rebate Window:</strong> Early-payment discount period typically announced at the start of the financial year.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Module 3: Step-by-Step Property Tax Guidance -->
+    <section class="section section-alt" id="guidance">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag" data-i18n="guidanceTag">Module 2 • Procedural Walkthrough</span>
+          <h2 data-i18n="guidanceTitle">Step-by-Step Property Tax Guidance</h2>
+          <p class="section-lead" data-i18n="guidanceLead">
+            Follow these five simple steps whether you are a first-time homeowner or renewing your annual property tax return.
+          </p>
+        </div>
+
+        <ol class="steps-timeline">
+          <li class="step-card">
+            <span class="step-badge">1</span>
+            <div class="step-body">
+              <h3 data-i18n="step1Title">Identify Your Local Authority &amp; Ward</h3>
+              <p data-i18n="step1Desc">
+                Confirm which municipal body governs your locality (for example, Bengaluru’s municipal corporation for Kadubeesanahalli and New Horizon College Road) using the District Selector below.
+              </p>
+            </div>
+          </li>
+
+          <li class="step-card">
+            <span class="step-badge">2</span>
+            <div class="step-body">
+              <h3 data-i18n="step2Title">Gather Property &amp; Assessment Details</h3>
+              <p data-i18n="step2Desc">
+                Keep your Khata / e-Khata details, previous tax receipt (for PID or SAS application number), sale deed summary, and built-up area measurements ready before starting.
+              </p>
+            </div>
+          </li>
+
+          <li class="step-card">
+            <span class="step-badge">3</span>
+            <div class="step-body">
+              <h3 data-i18n="step3Title">Verify Property Usage &amp; Zone Category</h3>
+              <p data-i18n="step3Desc">
+                Check whether any part of the property is self-occupied, tenanted, or commercial, as unit area rates and rebate rules differ by usage and municipal zone.
+              </p>
+            </div>
+          </li>
+
+          <li class="step-card">
+            <span class="step-badge">4</span>
+            <div class="step-body">
+              <h3 data-i18n="step4Title">Review Assessment &amp; Applicable Rebate</h3>
+              <p data-i18n="step4Desc">
+                Verify the assessment details on the official municipal portal or at a citizen service centre. Pay within the municipal due window to avail early rebates and avoid monthly interest penalties.
+              </p>
+            </div>
+          </li>
+
+          <li class="step-card">
+            <span class="step-badge">5</span>
+            <div class="step-body">
+              <h3 data-i18n="step5Title">Complete Payment via Official Channel &amp; Save Receipt</h3>
+              <p data-i18n="step5Desc">
+                Pay only through official government portals or authorized municipal counters (such as BangaloreOne / KarnatakaOne), and download or store the acknowledgement receipt for future filings.
+              </p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Module 4 & 5: Karnataka District Selection & Local Authority Guidance -->
+    <section class="section" id="district-authority">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag" data-i18n="districtTag">Module 3 • Regional Civic Mapping</span>
+          <h2 data-i18n="districtTitle">Karnataka District Selection &amp; Local Authority Guidance</h2>
+          <p class="section-lead" data-i18n="districtLead">
+            Select any of Karnataka’s 31 districts to identify the responsible municipal corporation, city municipal council, or local governing authority for your area.
+          </p>
+        </div>
+
+        <div class="district-panel">
+          <div class="district-controls">
+            <label for="districtSelect" class="control-label" data-i18n="districtSelectLabel">Select Karnataka District</label>
+            <select id="districtSelect" class="district-select" aria-describedby="districtHelperText">
+              <!-- Populated dynamically by script.js -->
+            </select>
+            <p id="districtHelperText" class="helper-text" data-i18n="districtHelperText">
+              Tip: New Horizon College Road &amp; Kadubeesanahalli fall under Bengaluru Urban.
+            </p>
+          </div>
+
+          <div class="authority-result" id="authorityResult" aria-live="polite">
+            <div class="authority-header">
+              <span class="authority-type-badge" id="authorityTypeBadge">—</span>
+              <h3 id="authorityDistrictTitle">—</h3>
+            </div>
+            <dl class="authority-details">
+              <div class="detail-row">
+                <dt data-i18n="authLabelBody">Primary Governing Authority</dt>
+                <dd id="authorityBodyName">—</dd>
+              </div>
+              <div class="detail-row">
+                <dt data-i18n="authLabelCoverage">Local Coverage &amp; Jurisdictions</dt>
+                <dd id="authorityCoverage">—</dd>
+              </div>
+              <div class="detail-row">
+                <dt data-i18n="authLabelGuidance">Citizen Guidance &amp; Where to Approach</dt>
+                <dd id="authorityGuidance">—</dd>
+              </div>
+              <div class="detail-row">
+                <dt data-i18n="authLabelChannel">Recommended Verification Channel</dt>
+                <dd id="authorityChannel">—</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Module 6: Document Checklist -->
+    <section class="section section-alt" id="checklist">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag" data-i18n="checklistTag">Module 4 • Preparation Guide</span>
+          <h2 data-i18n="checklistTitle">Property Tax Document Checklist</h2>
+          <p class="section-lead" data-i18n="checklistLead">
+            Keep these documents ready before filing property tax, applying for Khata updates, or visiting a municipal revenue office. Check items off locally as you prepare.
+          </p>
+        </div>
+
+        <div class="checklist-toolbar">
+          <div class="checklist-progress" aria-live="polite">
+            <span id="checklistProgressText">0 / 8</span>
+            <span data-i18n="checklistReadyLabel">documents prepared</span>
+          </div>
+          <button type="button" class="btn btn-outline" id="resetChecklistBtn" data-i18n="checklistResetBtn">Reset Checklist</button>
+        </div>
+
+        <div class="cards-grid cards-2" id="checklistContainer">
+          <!-- Populated dynamically by script.js so all items translate cleanly -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Module 7: Frequently Asked Questions (FAQs) -->
+    <section class="section" id="faqs">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag" data-i18n="faqTag">Module 5 • Doubt Resolution</span>
+          <h2 data-i18n="faqTitle">Frequently Asked Questions (FAQs)</h2>
+          <p class="section-lead" data-i18n="faqLead">
+            Straightforward answers to common property tax questions and misconceptions shared by urban residents.
+          </p>
+        </div>
+
+        <div class="faq-list" id="faqContainer">
+          <!-- Populated dynamically by script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Module 8: Citizen Assistance -->
+    <section class="section section-alt" id="assistance">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag" data-i18n="assistTag">Module 6 • Official Help Channels</span>
+          <h2 data-i18n="assistTitle">Citizen Assistance &amp; Where to Contact</h2>
+          <p class="section-lead" data-i18n="assistLead">
+            Unsure whom to approach for calculation doubts, Khata mismatches, or receipt corrections? Start with these official municipal help channels.
+          </p>
+        </div>
+
+        <div class="cards-grid cards-3">
+          <article class="assist-card">
+            <h3 data-i18n="assist1Title">1. Ward / Zonal Revenue Office</h3>
+            <p data-i18n="assist1Desc">
+              Visit your local Municipal Ward Office or Assistant Revenue Officer (ARO) desk for property measurement corrections, Khata queries, or assessment disputes.
+            </p>
+            <p class="assist-meta" data-i18n="assist1Meta">
+              For New Horizon College Road &amp; Kadubeesanahalli: Approach your local Mahadevapura Zone / Ward Revenue Office.
+            </p>
+          </article>
+
+          <article class="assist-card">
+            <h3 data-i18n="assist2Title">2. Citizen Service Centres</h3>
+            <p data-i18n="assist2Desc">
+              Authorized centres such as BangaloreOne (in Bengaluru) and KarnatakaOne (across Karnataka districts) assist residents with tax challan lookup, payment receipts, and municipal applications.
+            </p>
+            <p class="assist-meta" data-i18n="assist2Meta">
+              Carry your PID / SAS application number and photo ID for faster counter assistance.
+            </p>
+          </article>
+
+          <article class="assist-card">
+            <h3 data-i18n="assist3Title">3. Official Municipal Portals &amp; Helplines</h3>
+            <p data-i18n="assist3Desc">
+              Use only verified government municipal portals (such as the BBMP property tax portal in Bengaluru or the Karnataka Municipal Data Society / e-Aasthi portal for other ULBs) and official civic grievance helplines.
+            </p>
+            <p class="assist-meta" data-i18n="assist3Meta">
+              Avoid unverified middlemen; always collect an official computerised receipt.
+            </p>
+          </article>
+        </div>
+
+        <div class="prep-tips-box">
+          <h3 data-i18n="assistChecklistHeading">Before Contacting an Official Helpdesk, Keep Ready:</h3>
+          <ul class="prep-tips-list">
+            <li data-i18n="assistTip1">Your Property Identification Number (PID) or previous SAS Application Number</li>
+            <li data-i18n="assistTip2">Owner name and exact ward / locality name (e.g., Kadubeesanahalli)</li>
+            <li data-i18n="assistTip3">Copy of last paid property tax receipt or e-Khata extract</li>
+            <li data-i18n="assistTip4">Clear description of your doubt (assessment area, usage change, or receipt mismatch)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong data-i18n="footerTitle">PropertyWise — Smart Property Tax Awareness and Citizen Assistance Platform</strong>
+        <p data-i18n="footerDesc">
+          Community Based Project • Department of Computer Science and Engineering, New Horizon College of Engineering, Bengaluru (2026–2027).
+        </p>
+      </div>
+      <div class="footer-meta">
+        <p data-i18n="footerScope">Static informational prototype for civic awareness • English, ಕನ್ನಡ, हिन्दी</p>
+        <a href="#top" class="back-to-top" data-i18n="backToTop">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

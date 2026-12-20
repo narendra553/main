@@ -1,0 +1,347 @@
+{% extends "base.html" %}
+{% block title %}Nutrition Guide &amp; Plan Creator | NutriPortal{% endblock %}
+
+{% block content %}
+<div class="container py-4 py-md-5">
+    <div class="page-header-band mb-4 shadow-sm">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-8">
+                <span class="badge bg-white text-dark rounded-pill mb-2 px-3 py-1">{{ categories|length }} Core Nutrient Pillars</span>
+                <h1 class="fw-bold mb-2">Nutrition Studio &amp; Balanced Diet Guide</h1>
+                <p class="mb-3 opacity-75">Create a personalized daily nutrition blueprint with macro targets, micronutrients, and AI-guided dishes—plus explore every essential nutrient.</p>
+                <div class="d-flex flex-wrap gap-2">
+                    <a href="#nutritionCreator" class="btn btn-warning text-dark fw-semibold rounded-pill px-4">
+                        <i class="bi bi-sliders me-1"></i>Create Nutrition Plan
+                    </a>
+                    <a href="{{ url_for('meals') }}" class="btn btn-light text-brand fw-semibold rounded-pill px-4">
+                        <i class="bi bi-egg-fried me-1"></i>Explore Daily Meal Ideas
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-4 d-none d-lg-block">
+                <img src="{{ url_for('static', filename='images/nutrition-banner.png') }}"
+                     alt="Nutrient-rich foods"
+                     class="img-fluid rounded-4 shadow"
+                     style="height: 170px; width: 100%; object-fit: cover;">
+            </div>
+        </div>
+    </div>
+
+    <!-- Interactive Daily Nutrition Plan Creator -->
+    <section id="nutritionCreator" class="card portal-card nutrition-creator-card p-4 p-lg-4 mb-5">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+            <div>
+                <span class="badge bg-brand-soft text-brand rounded-pill px-3 py-1 mb-1">
+                    <i class="bi bi-stars me-1"></i>Interactive Nutrition Creator
+                </span>
+                <h3 class="fw-bold mb-1">Create Your Daily Nutrition Blueprint</h3>
+                <p class="text-muted small mb-0">Pick your health goal and calorie target to generate personalized macros, key vitamins/minerals, and a full day of dishes.</p>
+            </div>
+            <span class="badge bg-light text-dark border rounded-pill px-3 py-2 small" id="nutPlanSummaryPill">
+                Balanced Wellness • 2,000 kcal
+            </span>
+        </div>
+
+        <div class="row g-4 align-items-stretch">
+            <!-- Left Controls -->
+            <div class="col-lg-5">
+                <div class="h-100 d-flex flex-column gap-3">
+                    <div>
+                        <label class="form-label small fw-bold text-uppercase text-muted mb-2">1. Choose Your Health Goal</label>
+                        <div class="row g-2" id="nutGoalSelector" role="group" aria-label="Health goals">
+                            <div class="col-6">
+                                <button type="button" class="goal-choice-btn active w-100" data-nut-goal="balanced">
+                                    <i class="bi bi-pie-chart-fill"></i>
+                                    <span>Balanced Wellness</span>
+                                </button>
+                            </div>
+                            <div class="col-6">
+                                <button type="button" class="goal-choice-btn w-100" data-nut-goal="weight_loss">
+                                    <i class="bi bi-speedometer2"></i>
+                                    <span>Healthy Weight Loss</span>
+                                </button>
+                            </div>
+                            <div class="col-6">
+                                <button type="button" class="goal-choice-btn w-100" data-nut-goal="muscle">
+                                    <i class="bi bi-lightning-charge-fill"></i>
+                                    <span>Muscle &amp; Strength</span>
+                                </button>
+                            </div>
+                            <div class="col-6">
+                                <button type="button" class="goal-choice-btn w-100" data-nut-goal="energy">
+                                    <i class="bi bi-fire"></i>
+                                    <span>Energy &amp; Stamina</span>
+                                </button>
+                            </div>
+                            <div class="col-12">
+                                <button type="button" class="goal-choice-btn w-100" data-nut-goal="immunity">
+                                    <i class="bi bi-shield-plus"></i>
+                                    <span>Immunity &amp; Gut Health Boost</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bmi-input-card">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <label for="nutCalorieSlider" class="small fw-bold mb-0">2. Daily Calorie Target</label>
+                            <span class="badge bg-brand-soft text-brand rounded-pill px-2 py-1 fw-bold" id="nutCalorieDisplay">2,000 kcal</span>
+                        </div>
+                        <input type="range" id="nutCalorieSlider" class="form-range bmi-range" min="1400" max="3000" step="50" value="2000">
+                        <div class="d-flex justify-content-between text-muted" style="font-size: 0.72rem;">
+                            <span>1,400 kcal (Light)</span>
+                            <span>2,000 kcal (Standard)</span>
+                            <span>3,000 kcal (Active)</span>
+                        </div>
+                    </div>
+
+                    <!-- Daily Nutrient Checklist -->
+                    <div class="bmi-input-card mt-auto">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="small fw-bold"><i class="bi bi-check2-square text-brand me-1"></i>Today's Nutrition Checklist</span>
+                            <button type="button" id="nutCheckResetBtn" class="btn btn-link btn-sm text-muted p-0 text-decoration-none" style="font-size: 0.75rem;">Reset</button>
+                        </div>
+                        <div class="d-flex flex-column gap-1 mb-2" id="nutChecklistWrap">
+                            <label class="nutrient-check-item">
+                                <input type="checkbox" data-nut-check="protein">
+                                <span>Protein source in every main meal</span>
+                            </label>
+                            <label class="nutrient-check-item">
+                                <input type="checkbox" data-nut-check="produce">
+                                <span>Half-plate colorful veggies &amp; fruits</span>
+                            </label>
+                            <label class="nutrient-check-item">
+                                <input type="checkbox" data-nut-check="grains">
+                                <span>Whole grains / millets over refined flour</span>
+                            </label>
+                            <label class="nutrient-check-item">
+                                <input type="checkbox" data-nut-check="fats">
+                                <span>Handful of nuts, seeds, or healthy fats</span>
+                            </label>
+                            <label class="nutrient-check-item">
+                                <input type="checkbox" data-nut-check="water">
+                                <span>2.0L+ plain water &amp; low added sugar</span>
+                            </label>
+                        </div>
+                        <div class="d-flex justify-content-between small fw-semibold mb-1" style="font-size: 0.75rem;">
+                            <span id="nutCheckStatus" class="text-muted">0 / 5 habits completed today</span>
+                            <span id="nutCheckPct" class="text-brand">0%</span>
+                        </div>
+                        <div class="progress rounded-pill" style="height: 7px;">
+                            <div id="nutCheckBar" class="progress-bar bg-success" role="progressbar" style="width: 0%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Generated Blueprint -->
+            <div class="col-lg-7">
+                <div class="bmi-result-panel rounded-4 p-4 h-100 d-flex flex-column">
+                    <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
+                        <div>
+                            <h4 class="fw-bold mb-1" id="nutBlueprintTitle">Balanced Everyday Wellness Plan</h4>
+                            <p class="small text-muted mb-0" id="nutBlueprintDesc">Supports steady daily energy, healthy digestion, and long-term metabolic wellness using the 50/25/25 plate rule.</p>
+                        </div>
+                    </div>
+
+                    <!-- Macro Ratio Bar -->
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between small fw-semibold mb-1">
+                            <span>Daily Macronutrient Split</span>
+                            <span class="text-brand" id="nutMacroRatioLabel">25% Protein • 50% Carbs • 25% Fats</span>
+                        </div>
+                        <div class="macro-split-bar">
+                            <div id="nutBarProtein" class="macro-seg-protein" style="width: 25%;"></div>
+                            <div id="nutBarCarbs" class="macro-seg-carbs" style="width: 50%;"></div>
+                            <div id="nutBarFats" class="macro-seg-fats" style="width: 25%;"></div>
+                        </div>
+                    </div>
+
+                    <!-- Macro KPI Tiles -->
+                    <div class="row g-2 mb-3">
+                        <div class="col-6 col-sm-3">
+                            <div class="macro-kpi-tile">
+                                <div class="small text-muted">Protein</div>
+                                <div class="fs-5 fw-bold text-brand" id="nutProteinGrams">125 g</div>
+                                <div class="text-muted" style="font-size: 0.7rem;" id="nutProteinPct">25% kcal</div>
+                            </div>
+                        </div>
+                        <div class="col-6 col-sm-3">
+                            <div class="macro-kpi-tile">
+                                <div class="small text-muted">Carbs</div>
+                                <div class="fs-5 fw-bold text-warning" id="nutCarbsGrams">250 g</div>
+                                <div class="text-muted" style="font-size: 0.7rem;" id="nutCarbsPct">50% kcal</div>
+                            </div>
+                        </div>
+                        <div class="col-6 col-sm-3">
+                            <div class="macro-kpi-tile">
+                                <div class="small text-muted">Healthy Fats</div>
+                                <div class="fs-5 fw-bold text-info" id="nutFatsGrams">56 g</div>
+                                <div class="text-muted" style="font-size: 0.7rem;" id="nutFatsPct">25% kcal</div>
+                            </div>
+                        </div>
+                        <div class="col-6 col-sm-3">
+                            <div class="macro-kpi-tile">
+                                <div class="small text-muted">Fiber &amp; Water</div>
+                                <div class="fs-5 fw-bold text-success" id="nutFiberGrams">28 g</div>
+                                <div class="text-muted" style="font-size: 0.7rem;" id="nutWaterTarget">2.5 L water</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Priority Micronutrients -->
+                    <div class="mb-3">
+                        <div class="small fw-bold text-uppercase text-muted mb-1" style="font-size: 0.72rem;">Priority Vitamins &amp; Minerals</div>
+                        <div class="d-flex flex-wrap gap-1" id="nutMicroChips"></div>
+                    </div>
+
+                    <!-- Tailored 1-Day Dish Suggestions -->
+                    <div class="mt-auto">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="small fw-bold text-uppercase text-muted" style="font-size: 0.72rem;">Suggested 1-Day Balanced Menu</span>
+                            <span class="small text-brand fw-semibold" style="font-size: 0.74rem;">Click any dish for AI Video</span>
+                        </div>
+                        <div class="row g-2" id="nutSuggestedMeals"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <script type="application/json" id="nutritionRecipesJson">{{ nutrition_recipes | tojson }}</script>
+    </section>
+
+    <!-- Smart Nutrition Matcher: "What To Eat For..." & "Swap This -> For That" -->
+    <section id="nutritionMatcher" class="card portal-card nutrition-creator-card p-4 mb-5">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+            <div>
+                <span class="badge bg-warning-subtle text-dark rounded-pill px-3 py-1 mb-1">
+                    <i class="bi bi-arrow-left-right me-1"></i>Practical Everyday Guide
+                </span>
+                <h3 class="fw-bold mb-1">Nutrition For Every Need &amp; Smart Food Swaps</h3>
+                <p class="text-muted small mb-0">Find what to eat for a specific health need, or swap everyday cravings for healthier balanced alternatives.</p>
+            </div>
+            <div class="nav nav-pills home-meal-pills p-1 rounded-pill bg-light border" id="nutMatcherTabs" role="tablist">
+                <button class="nav-link active rounded-pill" data-matcher-tab="for-need" type="button">
+                    <i class="bi bi-heart-pulse me-1"></i>What To Eat For...
+                </button>
+                <button class="nav-link rounded-pill" data-matcher-tab="food-swaps" type="button">
+                    <i class="bi bi-arrow-left-right me-1"></i>Swap This &rarr; For That
+                </button>
+            </div>
+        </div>
+
+        <!-- Panel 1: What To Eat For... -->
+        <div id="matcherPanelNeed" data-matcher-panel="for-need">
+            <div class="d-flex flex-wrap gap-2 mb-4" id="nutNeedChips" role="group" aria-label="Health needs">
+                <button type="button" class="need-chip-btn active" data-need="energy"><i class="bi bi-battery-charging me-1"></i>Low Energy &amp; Fatigue</button>
+                <button type="button" class="need-chip-btn" data-need="immunity"><i class="bi bi-shield-check me-1"></i>Weak Immunity</button>
+                <button type="button" class="need-chip-btn" data-need="digestion"><i class="bi bi-flower2 me-1"></i>Better Digestion</button>
+                <button type="button" class="need-chip-btn" data-need="muscle"><i class="bi bi-lightning-charge me-1"></i>Muscle Recovery</button>
+                <button type="button" class="need-chip-btn" data-need="focus"><i class="bi bi-lightbulb me-1"></i>Brain &amp; Focus</button>
+                <button type="button" class="need-chip-btn" data-need="skin"><i class="bi bi-stars me-1"></i>Skin &amp; Hair Glow</button>
+                <button type="button" class="need-chip-btn" data-need="bones"><i class="bi bi-gem me-1"></i>Strong Bones</button>
+                <button type="button" class="need-chip-btn" data-need="sleep"><i class="bi bi-moon-stars me-1"></i>Calm &amp; Better Sleep</button>
+            </div>
+
+            <div class="bmi-result-panel rounded-4 p-4">
+                <div class="row g-4 align-items-center">
+                    <div class="col-lg-7">
+                        <span class="badge bg-brand-soft text-brand rounded-pill px-3 py-1 mb-2" id="nutNeedBadge">Nutrition For Low Energy &amp; Fatigue</span>
+                        <h4 class="fw-bold mb-2" id="nutNeedTitle">Iron, B-Vitamins &amp; Slow-Release Whole Grains</h4>
+                        <p class="small text-muted mb-3" id="nutNeedWhy"></p>
+                        <div class="mb-3">
+                            <div class="small fw-bold text-uppercase text-muted mb-1" style="font-size: 0.72rem;">Key Nutrients</div>
+                            <div class="d-flex flex-wrap gap-1" id="nutNeedNutrients"></div>
+                        </div>
+                        <div>
+                            <div class="small fw-bold text-uppercase text-muted mb-1" style="font-size: 0.72rem;">Best Foods To Include</div>
+                            <div class="d-flex flex-wrap gap-1" id="nutNeedFoods"></div>
+                        </div>
+                    </div>
+                    <div class="col-lg-5" id="nutNeedDishSlot"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Panel 2: Swap This -> For That -->
+        <div id="matcherPanelSwaps" data-matcher-panel="food-swaps" class="d-none">
+            <div class="row g-3" id="nutFoodSwapsGrid"></div>
+        </div>
+    </section>
+
+    <!-- Column-wise Nutrient Category Selector -->
+    <div class="mb-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+            <div>
+                <span class="text-brand fw-bold small text-uppercase">Nutrient Encyclopedia</span>
+                <h4 class="fw-bold mb-0">Browse by Nutrient Category</h4>
+            </div>
+            {% if selected_category != 'all' %}
+            <a href="{{ url_for('nutrition') }}" class="btn btn-sm btn-outline-brand rounded-pill px-3">
+                <i class="bi bi-grid me-1"></i>Show All Nutrients
+            </a>
+            {% endif %}
+        </div>
+        <div class="row row-cols-2 row-cols-sm-4 row-cols-lg-4 g-3" role="navigation" aria-label="Nutrient categories">
+            {% for cat_card in category_cards %}
+            {% set is_active = (selected_category == cat_card.key) %}
+            <div class="col">
+                <a href="{{ url_for('nutrition') if cat_card.key == 'all' else url_for('nutrition', category=cat_card.key) }}"
+                   class="nutrient-cat-card text-decoration-none d-flex align-items-center gap-3 p-3 h-100 {% if is_active %}active{% endif %}"
+                   {% if is_active %}aria-current="page"{% endif %}>
+                    <span class="nutrient-cat-icon flex-shrink-0"><i class="bi {{ cat_card.icon }}"></i></span>
+                    <div class="min-w-0">
+                        <div class="fw-bold small text-truncate">{{ cat_card.label }}</div>
+                        <div class="nutrient-cat-sub text-truncate">{{ cat_card.subtitle }}</div>
+                    </div>
+                    <span class="nutrient-cat-count ms-auto">{{ cat_card.count }}</span>
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    {% if items %}
+    <div class="row g-4">
+        {% for item in items %}
+        {% set meta = nutrition_meta.get(item.category, {}) %}
+        <div class="col-md-6 col-lg-4">
+            <div class="card h-100 portal-card">
+                <div class="food-img-wrap">
+                    <img src="{{ url_for('static', filename=item.image) }}" alt="{{ item.title }}">
+                    <span class="food-category-badge">{{ item.category }}</span>
+                </div>
+                <div class="card-body d-flex flex-column">
+                    <h5 class="fw-bold mb-2">{{ item.title }}</h5>
+                    <p class="text-muted small flex-grow-1 mb-3">{{ item.description }}</p>
+
+                    {% if meta.get('daily_target') %}
+                    <div class="d-flex align-items-center gap-2 small bg-brand-soft text-brand rounded-3 px-3 py-2 mb-2 fw-semibold">
+                        <i class="bi bi-bullseye"></i>
+                        <span>Daily Target: {{ meta.daily_target }}</span>
+                    </div>
+                    {% endif %}
+
+                    {% if meta.get('pro_tip') %}
+                    <p class="small text-muted mb-3" style="font-size: 0.78rem;">
+                        <i class="bi bi-lightbulb-fill text-warning me-1"></i><strong>Pro Tip:</strong> {{ meta.pro_tip }}
+                    </p>
+                    {% endif %}
+
+                    <div class="p-3 rounded-3 bg-light mt-auto">
+                        <div class="small fw-bold text-brand mb-1">Top Food Sources</div>
+                        <div>
+                            {% for src in item.food_sources.split(',') %}
+                            <span class="source-chip bg-white border">{{ src.strip().rstrip('.') }}</span>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="alert alert-info rounded-3">No nutrition guides found for the selected category.</div>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,213 @@
+{% extends "base.html" %}
+{% block title %}Admin Control Dashboard | NutriPortal{% endblock %}
+
+{% block content %}
+<div class="container py-4 py-md-5">
+    <div class="page-header-band mb-4 shadow-sm">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+            <div>
+                <span class="badge bg-warning text-dark rounded-pill mb-2 px-3 py-1">Admin Control Center</span>
+                <h1 class="fw-bold mb-1">Administrator Control Dashboard</h1>
+                <p class="mb-0 opacity-75">User role controls and food content management.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- KPI Row -->
+    <div class="row g-4 mb-4">
+        <div class="col-sm-6">
+            <div class="card kpi-card p-4">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="kpi-icon bg-brand-soft text-brand"><i class="bi bi-people-fill"></i></div>
+                    <div>
+                        <div class="fs-3 fw-bold">{{ total_users }}</div>
+                        <div class="small text-muted">Registered Users</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-6">
+            <div class="card kpi-card p-4">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="kpi-icon bg-warning-subtle text-warning"><i class="bi bi-journal-richtext"></i></div>
+                    <div>
+                        <div class="fs-3 fw-bold">{{ total_recipes }}</div>
+                        <div class="small text-muted">Healthy Recipes</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <ul class="nav nav-pills admin-tabs bg-white p-2 rounded-pill shadow-sm border mb-4 d-inline-flex flex-wrap gap-1" id="adminTabs" role="tablist">
+        <li class="nav-item" role="presentation">
+            <button class="nav-link active" id="users-tab" data-bs-toggle="pill" data-bs-target="#users-pane" type="button" role="tab">
+                <i class="bi bi-people me-1"></i>Users ({{ users|length }})
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="content-tab" data-bs-toggle="pill" data-bs-target="#content-pane" type="button" role="tab">
+                <i class="bi bi-egg-fried me-1"></i>Nutrition &amp; Recipes
+            </button>
+        </li>
+    </ul>
+
+    <div class="tab-content" id="adminTabsContent">
+        <!-- Users Tab -->
+        <div class="tab-pane fade show active" id="users-pane" role="tabpanel">
+            <div class="card portal-card p-4">
+                <h4 class="fw-bold mb-3">Registered Users</h4>
+                <div class="table-responsive">
+                    <table class="table table-sm table-hover align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Role</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for u in users %}
+                            <tr>
+                                <td>{{ u.id }}</td>
+                                <td>{{ u.full_name }}</td>
+                                <td>{{ u.email }}</td>
+                                <td><span class="badge {{ 'bg-warning text-dark' if u.role == 'admin' else 'bg-secondary' }}">{{ u.role }}</span></td>
+                                <td class="d-flex gap-2">
+                                    <form method="POST" action="{{ url_for('toggle_user_role', user_id=u.id) }}">
+                                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                        <button type="submit" class="btn btn-sm btn-outline-primary">Toggle Role</button>
+                                    </form>
+                                    <form method="POST" action="{{ url_for('delete_user', user_id=u.id) }}" data-confirm="Delete user {{ u.email }}?">
+                                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                        <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                                    </form>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Nutrition & Recipe CRUD Tab -->
+        <div class="tab-pane fade" id="content-pane" role="tabpanel">
+            <div class="row g-4">
+                <div class="col-lg-6">
+                    <div class="card portal-card p-4 h-100">
+                        <h4 class="fw-bold mb-3">Manage Nutrition Guides</h4>
+                        <form method="POST" action="{{ url_for('add_nutrition') }}" class="mb-4 p-3 bg-light rounded-3">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                            <div class="mb-2">
+                                <input type="text" name="title" class="form-control form-control-sm" placeholder="Guide Title" required>
+                            </div>
+                            <div class="row g-2 mb-2">
+                                <div class="col-sm-6">
+                                    <select name="category" class="form-select form-select-sm" required>
+                                        <option value="">Select Category...</option>
+                                        {% for cat in ['Proteins', 'Carbohydrates', 'Vitamins', 'Minerals', 'Healthy fats', 'Fruits and vegetables', 'Balanced diet information'] %}
+                                        <option value="{{ cat }}">{{ cat }}</option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+                                <div class="col-sm-6">
+                                    <select name="image" class="form-select form-select-sm">
+                                        <option value="">Food Picture (Auto by Category)</option>
+                                        {% for label, path in food_image_presets %}
+                                        <option value="{{ path }}">{{ label }}</option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="mb-2">
+                                <textarea name="description" rows="2" class="form-control form-control-sm" placeholder="Description" required></textarea>
+                            </div>
+                            <div class="mb-2">
+                                <input type="text" name="food_sources" class="form-control form-control-sm" placeholder="Food Sources (comma-separated)" required>
+                            </div>
+                            <button type="submit" class="btn btn-sm btn-brand">Add Nutrition Guide</button>
+                        </form>
+
+                        <ul class="list-group list-group-flush">
+                            {% for item in nutrition_list %}
+                            <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                                <div class="d-flex align-items-center gap-2">
+                                    <img src="{{ url_for('static', filename=item.image) }}" alt="{{ item.title }}" class="rounded" style="width:42px;height:42px;object-fit:cover;">
+                                    <div>
+                                        <div class="fw-semibold small">{{ item.title }}</div>
+                                        <span class="badge bg-brand-soft text-brand">{{ item.category }}</span>
+                                    </div>
+                                </div>
+                                <form method="POST" action="{{ url_for('delete_nutrition', item_id=item.id) }}" data-confirm="Remove this nutrition guide?">
+                                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                    <button type="submit" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+                                </form>
+                            </li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="card portal-card p-4 h-100">
+                        <h4 class="fw-bold mb-3">Manage Healthy Recipes</h4>
+                        <form method="POST" action="{{ url_for('add_recipe') }}" class="mb-4 p-3 bg-light rounded-3">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                            <div class="mb-2">
+                                <input type="text" name="recipe_name" class="form-control form-control-sm" placeholder="Recipe Name" required>
+                            </div>
+                            <div class="row g-2 mb-2">
+                                <div class="col-sm-6">
+                                    <select name="category" class="form-select form-select-sm" required>
+                                        <option value="">Select Meal Category...</option>
+                                        {% for cat in ['Breakfast', 'Lunch', 'Evening Snacks', 'Dinner'] %}
+                                        <option value="{{ cat }}">{{ cat }}</option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+                                <div class="col-sm-6">
+                                    <select name="image" class="form-select form-select-sm">
+                                        <option value="">Food Picture (Auto by Category)</option>
+                                        {% for label, path in food_image_presets %}
+                                        <option value="{{ path }}">{{ label }}</option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="mb-2">
+                                <input type="text" name="ingredients" class="form-control form-control-sm" placeholder="Ingredients (comma-separated)" required>
+                            </div>
+                            <div class="mb-2">
+                                <textarea name="preparation_steps" rows="2" class="form-control form-control-sm" placeholder="Preparation Steps" required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-sm btn-brand">Add Recipe</button>
+                        </form>
+
+                        <ul class="list-group list-group-flush">
+                            {% for rec in recipes_list %}
+                            <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                                <div class="d-flex align-items-center gap-2">
+                                    <img src="{{ url_for('static', filename=rec.image) }}" alt="{{ rec.recipe_name }}" class="rounded" style="width:42px;height:42px;object-fit:cover;">
+                                    <div>
+                                        <div class="fw-semibold small">{{ rec.recipe_name }}</div>
+                                        <span class="badge bg-warning-subtle text-dark">{{ rec.category }}</span>
+                                    </div>
+                                </div>
+                                <form method="POST" action="{{ url_for('delete_recipe', recipe_id=rec.id) }}" data-confirm="Remove this recipe?">
+                                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                    <button type="submit" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+                                </form>
+                            </li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

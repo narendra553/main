@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}BMI Health Studio | NutriPortal{% endblock %}
+
+{% block content %}
+<div class="container py-4 py-md-5">
+    <div class="page-header-band mb-4 shadow-sm">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+            <div>
+                <span class="badge bg-white text-dark rounded-pill mb-2 px-3 py-1">Interactive Health Calculator</span>
+                <h1 class="fw-bold mb-1">Body Mass Index (BMI) Health Studio</h1>
+                <p class="mb-0 opacity-75">Estimate your BMI, healthy weight range, daily calories, and hydration goal with live guidance.</p>
+            </div>
+            <a href="{{ url_for('recipes') }}" class="btn btn-light text-brand fw-semibold rounded-pill px-4">
+                <i class="bi bi-play-circle me-1"></i>Browse Healthy Dishes
+            </a>
+        </div>
+    </div>
+
+    <div class="mb-5">
+        {% include "_bmi_widget.html" %}
+    </div>
+
+    <!-- WHO BMI Reference Guide -->
+    <div class="row g-4">
+        <div class="col-md-6 col-lg-3">
+            <div class="card portal-card p-4 h-100 border-top border-4 border-info">
+                <span class="badge bg-info-subtle text-info align-self-start rounded-pill mb-2">&lt; 18.5</span>
+                <h5 class="fw-bold mb-2">Underweight</h5>
+                <p class="small text-muted mb-0">Focus on nutrient-dense whole foods—nuts, seeds, avocado toast, lentils, ragi pancakes, and strength-building protein.</p>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+            <div class="card portal-card p-4 h-100 border-top border-4 border-success">
+                <span class="badge bg-success-subtle text-success align-self-start rounded-pill mb-2">18.5 – 24.9</span>
+                <h5 class="fw-bold mb-2">Normal Weight</h5>
+                <p class="small text-muted mb-0">Maintain the 50/25/25 balanced plate rule, hydrate well (2–3L daily), and keep up 150 minutes of weekly activity.</p>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+            <div class="card portal-card p-4 h-100 border-top border-4 border-warning">
+                <span class="badge bg-warning-subtle text-dark align-self-start rounded-pill mb-2">25.0 – 29.9</span>
+                <h5 class="fw-bold mb-2">Overweight</h5>
+                <p class="small text-muted mb-0">Emphasize fiber-rich salads, sprouts, grilled paneer/tofu, millet khichdi, mindful portions, and daily brisk walking.</p>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+            <div class="card portal-card p-4 h-100 border-top border-4 border-danger">
+                <span class="badge bg-danger-subtle text-danger align-self-start rounded-pill mb-2">30.0+</span>
+                <h5 class="fw-bold mb-2">Obese</h5>
+                <p class="small text-muted mb-0">Prioritize whole unprocessed meals, cut sugary beverages, add gentle daily movement, and consult a healthcare professional.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="alert alert-light border rounded-4 small text-muted mt-4 mb-0">
+        <i class="bi bi-info-circle text-brand me-1"></i>
+        <strong>Note:</strong> BMI is a helpful general screening metric and does not distinguish between muscle mass and body fat. Athletes, pregnant individuals, and older adults should consult a clinician for personalized assessments.
+    </div>
+</div>
+{% endblock %}

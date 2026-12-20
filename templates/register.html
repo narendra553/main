@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Register | NutriPortal{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-9">
+            <div class="row g-0 bg-white auth-split-card">
+                <div class="col-md-5 auth-side-visual p-4 p-lg-5 d-flex flex-column justify-content-between">
+                    <div>
+                        <span class="badge bg-white text-dark rounded-pill mb-3 px-3 py-1">Join NutriPortal</span>
+                        <h3 class="fw-bold mb-2">Start Your Balanced Diet Journey</h3>
+                        <p class="small opacity-75 mb-4">Explore curated meal plans, healthy recipes, and access daily wellness tools.</p>
+                    </div>
+                    <img src="{{ url_for('static', filename='images/meal-lunch.png') }}"
+                         alt="Balanced healthy lunch thali"
+                         class="img-fluid rounded-4 shadow">
+                </div>
+                <div class="col-md-7 p-4 p-lg-5">
+                    <h2 class="fw-bold mb-1">Create Account</h2>
+                    <p class="text-muted small mb-4">Register in under a minute.</p>
+
+                    <form method="POST" action="{{ url_for('register') }}">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Full Name</label>
+                            <input type="text" name="full_name" class="form-control" minlength="2" required placeholder="e.g. Aarav Sharma">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Email Address</label>
+                            <input type="email" name="email" class="form-control" required placeholder="you@example.com">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Password (min 8 chars)</label>
+                            <input type="password" name="password" class="form-control" minlength="8" required>
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label fw-semibold">Confirm Password</label>
+                            <input type="password" name="confirm_password" class="form-control" minlength="8" required>
+                        </div>
+                        <button type="submit" class="btn btn-brand w-100 py-2 fw-semibold">Create Account</button>
+                    </form>
+
+                    <div class="text-center small mt-4">
+                        Already registered? <a href="{{ url_for('login') }}" class="text-brand fw-semibold">Sign in</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,275 @@
+{% extends "base.html" %}
+{% block title %}My Profile | NutriPortal{% endblock %}
+
+{% block content %}
+<div class="container py-4 py-md-5">
+    <!-- Upgraded Profile Header Banner -->
+    <div class="page-header-band mb-4 shadow-sm">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-8">
+                <div class="d-flex flex-wrap align-items-center gap-3">
+                    <div class="profile-avatar-circle">{{ initials }}</div>
+                    <div>
+                        <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+                            <span class="badge bg-white text-dark rounded-pill px-3 py-1">{{ user.role|capitalize }} Member</span>
+                            {% if user.dietary_preference %}
+                            <span class="badge rounded-pill px-3 py-1 text-white" style="background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.3);">{{ user.dietary_preference }}</span>
+                            {% endif %}
+                            {% if user.health_goal %}
+                            <span class="badge bg-warning text-dark rounded-pill px-3 py-1"><i class="bi bi-bullseye me-1"></i>{{ user.health_goal }}</span>
+                            {% endif %}
+                        </div>
+                        <h1 class="fw-bold mb-1">{{ user.full_name }}</h1>
+                        <p class="mb-0 small opacity-75">
+                            <i class="bi bi-envelope me-1"></i>{{ user.email }}
+                            {% if user.created_at %}
+                            <span class="mx-2">•</span>
+                            <i class="bi bi-calendar3 me-1"></i>Member since {{ user.created_at.strftime('%b %Y') }}
+                            {% endif %}
+                        </p>
+                        {% if user.bio %}
+                        <p class="small fst-italic mt-2 mb-0 opacity-90">"{{ user.bio }}"</p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 text-lg-end">
+                <div class="d-flex flex-wrap justify-content-lg-end gap-2 mb-3">
+                    <a href="{{ url_for('dashboard') }}" class="btn btn-light text-brand fw-semibold rounded-pill px-3 btn-sm">
+                        <i class="bi bi-grid me-1"></i>Dashboard
+                    </a>
+                    <a href="{{ url_for('bmi') }}" class="btn btn-outline-light rounded-pill px-3 btn-sm">
+                        <i class="bi bi-calculator me-1"></i>BMI Studio
+                    </a>
+                </div>
+                <div class="profile-completeness-box text-start">
+                    <div class="d-flex justify-content-between small mb-1">
+                        <span class="opacity-75">Profile Completeness</span>
+                        <span class="fw-bold">{{ completeness_pct }}%</span>
+                    </div>
+                    <div class="progress rounded-pill" style="height: 7px; background: rgba(255,255,255,0.22);">
+                        <div class="progress-bar bg-warning" role="progressbar" style="width: {{ completeness_pct }}%;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Live Personal Health Snapshot Row -->
+    <div class="row g-3 mb-4">
+        <div class="col-sm-6 col-lg-3">
+            <div class="card kpi-card p-3 h-100">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="kpi-icon bg-brand-soft text-brand"><i class="bi bi-heart-pulse"></i></div>
+                    <div>
+                        <div class="small text-muted">Your BMI</div>
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="fs-4 fw-bold">{{ bmi_val if bmi_val is not none else '--' }}</span>
+                            <span class="badge {{ bmi_badge }} rounded-pill" style="font-size: 0.7rem;">{{ bmi_label }}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+            <div class="card kpi-card p-3 h-100">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="kpi-icon bg-warning-subtle text-warning"><i class="bi bi-fire"></i></div>
+                    <div>
+                        <div class="small text-muted">Est. Daily Calories</div>
+                        <div class="fs-4 fw-bold">{{ '{:,}'.format(daily_calories) ~ ' kcal' if daily_calories else '--' }}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+            <div class="card kpi-card p-3 h-100">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="kpi-icon bg-info-subtle text-info"><i class="bi bi-droplet-fill"></i></div>
+                    <div>
+                        <div class="small text-muted">Daily Water Target</div>
+                        <div class="fs-4 fw-bold">{{ water_liters ~ ' L' if water_liters else '--' }}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+            <div class="card kpi-card p-3 h-100">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="kpi-icon bg-success-subtle text-success"><i class="bi bi-bullseye"></i></div>
+                    <div>
+                        <div class="small text-muted">Body Metrics</div>
+                        <div class="fw-bold small mt-1">
+                            {% if user.height_cm and user.weight_kg %}
+                                {{ user.height_cm }} cm • {{ user.weight_kg }} kg
+                            {% else %}
+                                <span class="text-muted">Add below to unlock</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Two-Column Profile & Security Area -->
+    <div class="row g-4">
+        <!-- Personal & Health Profile Details -->
+        <div class="col-lg-7">
+            <div class="card portal-card p-4 h-100">
+                <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
+                    <div>
+                        <h4 class="fw-bold mb-0"><i class="bi bi-person-lines-fill text-brand me-2"></i>Personal &amp; Health Profile</h4>
+                        <p class="small text-muted mb-0">Keep your nutrition goals and body metrics up to date for tailored BMI &amp; calorie targets.</p>
+                    </div>
+                </div>
+
+                <form method="POST" action="{{ url_for('profile') }}">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <input type="hidden" name="action" value="update_profile">
+
+                    <div class="row g-3">
+                        <div class="col-sm-6">
+                            <label class="form-label small fw-semibold">Full Name</label>
+                            <input type="text" name="full_name" value="{{ user.full_name }}" class="form-control" minlength="2" required>
+                        </div>
+                        <div class="col-sm-6">
+                            <label class="form-label small fw-semibold">Email Address</label>
+                            <input type="email" value="{{ user.email }}" class="form-control bg-light" disabled>
+                        </div>
+
+                        <div class="col-sm-4">
+                            <label class="form-label small fw-semibold">Age (years)</label>
+                            <input type="number" name="age" min="10" max="110" value="{{ user.age or '' }}" class="form-control" placeholder="e.g. 24">
+                        </div>
+                        <div class="col-sm-4">
+                            <label class="form-label small fw-semibold">Height (cm)</label>
+                            <input type="number" step="0.1" name="height_cm" min="80" max="250" value="{{ user.height_cm or '' }}" class="form-control" placeholder="e.g. 170">
+                        </div>
+                        <div class="col-sm-4">
+                            <label class="form-label small fw-semibold">Weight (kg)</label>
+                            <input type="number" step="0.1" name="weight_kg" min="20" max="300" value="{{ user.weight_kg or '' }}" class="form-control" placeholder="e.g. 65">
+                        </div>
+
+                        <div class="col-sm-4">
+                            <label class="form-label small fw-semibold">Biological Sex</label>
+                            <select name="gender" class="form-select">
+                                <option value="">Select...</option>
+                                {% for opt in ['Female', 'Male', 'Other'] %}
+                                <option value="{{ opt }}" {% if user.gender == opt %}selected{% endif %}>{{ opt }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="col-sm-4">
+                            <label class="form-label small fw-semibold">Activity Level</label>
+                            <select name="activity_level" class="form-select">
+                                <option value="">Select...</option>
+                                {% for opt in ['Sedentary', 'Light', 'Moderate', 'Active'] %}
+                                <option value="{{ opt }}" {% if user.activity_level == opt %}selected{% endif %}>{{ opt }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="col-sm-4">
+                            <label class="form-label small fw-semibold">Dietary Preference</label>
+                            <select name="dietary_preference" class="form-select">
+                                <option value="">Select...</option>
+                                {% for opt in ['Vegetarian', 'Eggetarian', 'Vegan', 'High-Protein', 'Balanced / All Foods'] %}
+                                <option value="{{ opt }}" {% if user.dietary_preference == opt %}selected{% endif %}>{{ opt }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <div class="col-12">
+                            <label class="form-label small fw-semibold">Primary Wellness Goal</label>
+                            <select name="health_goal" class="form-select">
+                                <option value="">Choose a goal...</option>
+                                {% for opt in ['Maintain Balanced Diet', 'Healthy Weight Loss', 'Lean Muscle Gain', 'Boost Daily Energy', 'Improve Gut Health'] %}
+                                <option value="{{ opt }}" {% if user.health_goal == opt %}selected{% endif %}>{{ opt }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <div class="col-12">
+                            <label class="form-label small fw-semibold">Personal Wellness Motto / Notes</label>
+                            <textarea name="bio" rows="2" maxlength="300" class="form-control" placeholder="e.g. Eating colorful whole foods and walking 8,000 steps every day!">{{ user.bio or '' }}</textarea>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 d-flex flex-wrap gap-2">
+                        <button type="submit" class="btn btn-brand rounded-pill px-4 fw-semibold">
+                            <i class="bi bi-check2-circle me-1"></i>Save Health Profile
+                        </button>
+                        <a href="{{ url_for('bmi') }}" class="btn btn-outline-brand rounded-pill px-3">
+                            Open BMI Studio
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Account Security & Password Card -->
+        <div class="col-lg-5">
+            <div class="card portal-card p-4 h-100">
+                <div class="mb-3 pb-2 border-bottom">
+                    <h4 class="fw-bold mb-0"><i class="bi bi-shield-lock-fill text-brand me-2"></i>Account Security</h4>
+                    <p class="small text-muted mb-0">Use a strong password with letters, numbers, and symbols.</p>
+                </div>
+
+                <form method="POST" action="{{ url_for('profile') }}">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <input type="hidden" name="action" value="change_password">
+
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold">Current Password</label>
+                        <div class="input-group">
+                            <input type="password" name="current_password" id="profileCurPw" class="form-control" required>
+                            <button type="button" class="btn btn-light border text-muted" data-pw-toggle="profileCurPw" aria-label="Toggle current password">
+                                <i class="bi bi-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold">New Password (min 8 chars)</label>
+                        <div class="input-group">
+                            <input type="password" name="new_password" id="profileNewPw" class="form-control" minlength="8" required>
+                            <button type="button" class="btn btn-light border text-muted" data-pw-toggle="profileNewPw" aria-label="Toggle new password">
+                                <i class="bi bi-eye"></i>
+                            </button>
+                        </div>
+                        <!-- Live Password Strength Bar -->
+                        <div class="mt-2 d-none" id="pwStrengthWrap">
+                            <div class="d-flex justify-content-between small mb-1" style="font-size: 0.74rem;">
+                                <span class="text-muted">Password Strength</span>
+                                <span id="pwStrengthLabel" class="fw-bold">Weak</span>
+                            </div>
+                            <div class="progress rounded-pill" style="height: 6px;">
+                                <div id="pwStrengthBar" class="progress-bar bg-danger" role="progressbar" style="width: 25%;"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label small fw-semibold">Confirm New Password</label>
+                        <div class="input-group">
+                            <input type="password" name="confirm_password" id="profileConfirmPw" class="form-control" minlength="8" required>
+                            <button type="button" class="btn btn-light border text-muted" data-pw-toggle="profileConfirmPw" aria-label="Toggle confirm password">
+                                <i class="bi bi-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-outline-brand w-100 rounded-pill fw-semibold">
+                        <i class="bi bi-key me-1"></i>Update Password
+                    </button>
+                </form>
+
+                <div class="alert alert-light border rounded-4 small text-muted mt-4 mb-0">
+                    <div class="fw-semibold text-dark mb-1"><i class="bi bi-info-circle text-brand me-1"></i>Synced Across Portal</div>
+                    Your saved height, weight, age, and activity level automatically pre-fill the <strong>BMI Health Studio</strong>.
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

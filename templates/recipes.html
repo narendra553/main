@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+{% block title %}Healthy Recipes | NutriPortal{% endblock %}
+
+{% block content %}
+<div class="container py-4 py-md-5">
+    <div class="page-header-band mb-4 shadow-sm">
+        <span class="badge bg-white text-dark rounded-pill mb-2 px-3 py-1">Wholesome Kitchen</span>
+        <h1 class="fw-bold mb-1">Healthy Recipes Library</h1>
+        <p class="mb-0 opacity-75">Choose any meal type below to view its dishes and watch our 1+ minute AI cooking tutorial video for every recipe.</p>
+    </div>
+
+    <!-- Column-wise Meal Type Selector -->
+    <div class="mb-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+            <div>
+                <span class="text-brand fw-bold small text-uppercase">Meal Types</span>
+                <h5 class="fw-bold mb-0">Select a Meal Type</h5>
+            </div>
+            {% if selected_category != 'all' %}
+            <a href="{{ url_for('recipes') }}" class="btn btn-sm btn-outline-brand rounded-pill px-3">
+                <i class="bi bi-grid me-1"></i>Show All Meals
+            </a>
+            {% endif %}
+        </div>
+        <div class="row row-cols-2 row-cols-sm-3 row-cols-lg-5 g-3" role="navigation" aria-label="Meal types">
+            {% for meal in meal_types %}
+            {% set is_active = (selected_category == meal.key) %}
+            <div class="col">
+                <a href="{{ url_for('recipes') if meal.key == 'all' else url_for('recipes', category=meal.key) }}"
+                   class="meal-type-col-card text-decoration-none d-flex flex-column h-100 {% if is_active %}active{% endif %}"
+                   {% if is_active %}aria-current="page"{% endif %}>
+                    <div class="meal-type-thumb">
+                        <img src="{{ url_for('static', filename=meal.image) }}" alt="{{ meal.label }}">
+                        <span class="meal-type-icon-badge"><i class="bi {{ meal.icon }}"></i></span>
+                        {% if is_active %}
+                        <span class="meal-type-active-check" title="Selected"><i class="bi bi-check-lg"></i></span>
+                        {% endif %}
+                    </div>
+                    <div class="meal-type-body d-flex flex-column flex-grow-1 p-3">
+                        <div class="fw-bold meal-type-title">{{ meal.label }}</div>
+                        <div class="small meal-type-subtitle mb-2">{{ meal.subtitle }}</div>
+                        <span class="meal-type-count mt-auto align-self-start">
+                            {{ meal.count }} {{ 'Dish' if meal.count == 1 else 'Dishes' }}
+                        </span>
+                    </div>
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+        <h4 class="fw-bold mb-0 survey-section-title">
+            {% if selected_category == 'all' %}All Meals List{% else %}{{ selected_category }} List{% endif %}
+        </h4>
+        <span class="badge bg-brand-soft text-brand rounded-pill px-3 py-2">
+            {{ recipes|length }} {{ 'Recipe' if recipes|length == 1 else 'Recipes' }}
+        </span>
+    </div>
+
+    {% if recipes %}
+    <div class="row g-4">
+        {% for recipe in recipes %}
+        <div class="col-md-6 col-lg-4">
+            <div class="card h-100 portal-card">
+                <div class="food-img-wrap">
+                    <img src="{{ url_for('static', filename=recipe.image) }}" alt="{{ recipe.recipe_name }}">
+                    <span class="food-category-badge">{{ recipe.category }}</span>
+                    {% if recipe.video %}
+                    <span class="video-duration-badge"><i class="bi bi-play-circle-fill me-1"></i>AI Video • 1:04</span>
+                    {% endif %}
+                </div>
+                <div class="card-body d-flex flex-column">
+                    <h5 class="fw-bold">{{ recipe.recipe_name }}</h5>
+                    <p class="small text-muted flex-grow-1 mb-3"><strong>Ingredients:</strong> {{ recipe.ingredients }}</p>
+                    <div class="d-flex gap-2">
+                        {% if recipe.video %}
+                        <button type="button"
+                                class="btn btn-brand btn-sm flex-grow-1"
+                                data-recipe-trigger
+                                data-autoplay-video="true"
+                                data-recipe-name="{{ recipe.recipe_name }}"
+                                data-recipe-category="{{ recipe.category }}"
+                                data-recipe-image="{{ url_for('static', filename=recipe.image) }}"
+                                data-recipe-video="{{ url_for('static', filename=recipe.video) }}"
+                                data-recipe-ingredients="{{ recipe.ingredients }}"
+                                data-recipe-steps="{{ recipe.preparation_steps }}">
+                            <i class="bi bi-play-fill me-1"></i>Watch AI Video
+                        </button>
+                        {% endif %}
+                        <button type="button"
+                                class="btn btn-outline-brand btn-sm {% if not recipe.video %}w-100{% endif %}"
+                                data-recipe-trigger
+                                data-recipe-name="{{ recipe.recipe_name }}"
+                                data-recipe-category="{{ recipe.category }}"
+                                data-recipe-image="{{ url_for('static', filename=recipe.image) }}"
+                                data-recipe-video="{{ url_for('static', filename=recipe.video) if recipe.video else '' }}"
+                                data-recipe-ingredients="{{ recipe.ingredients }}"
+                                data-recipe-steps="{{ recipe.preparation_steps }}">
+                            <i class="bi bi-eye me-1"></i>Steps
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="alert alert-info rounded-3">
+        No recipes added yet for {{ selected_category }}. <a href="{{ url_for('recipes') }}" class="alert-link">View all meals</a>.
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
