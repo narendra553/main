@@ -12,7 +12,13 @@ def build_database_uri() -> str:
     """Build SQLAlchemy database URI from DATABASE_URL or individual DB_* env vars."""
     explicit_uri = os.environ.get("DATABASE_URL", "").strip()
     if explicit_uri:
+        if explicit_uri.startswith("postgres://"):
+            explicit_uri = explicit_uri.replace("postgres://", "postgresql://", 1)
         return explicit_uri
+
+    # Default to SQLite on cloud platforms (e.g. Render) when no MySQL host is configured
+    if os.environ.get("RENDER") and not os.environ.get("DB_HOST"):
+        return "sqlite:///community_health_portal.db"
 
     db_user = os.environ.get("DB_USER", "root")
     db_password = quote_plus(os.environ.get("DB_PASSWORD", ""))
